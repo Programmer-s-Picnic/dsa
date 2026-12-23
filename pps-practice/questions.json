@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "pps-001",
+    "unit": 1,
+    "type": "MCQ",
+    "topic": "Computer architecture",
+    "prompt": "Which component combines object modules and libraries into an executable?",
+    "answer": "The linker resolves external references and combines object modules. The loader prepares the executable to run.",
+    "options": [
+      "Compiler",
+      "Linker",
+      "Loader",
+      "Assembler"
+    ],
+    "correct": [
+      1
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "pps-002",
+    "unit": 1,
+    "type": "MCQ",
+    "topic": "Storage classes",
+    "prompt": "What does this program print?",
+    "answer": "A static local variable retains its value between calls.",
+    "options": [
+      "1 1 1",
+      "0 1 2",
+      "1 2 3",
+      "0 0 0"
+    ],
+    "correct": [
+      2
+    ],
+    "code": "void fun(void) {\n    static int x = 0;\n    printf(\"%d \", ++x);\n}\nint main(void) {\n    fun(); fun(); fun();\n    return 0;\n}",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-003",
+    "unit": 2,
+    "type": "MCQ",
+    "topic": "Operators",
+    "prompt": "Find the value of x.",
+    "answer": "Division and multiplication evaluate left to right: 12/4*2 = 6; 5+6-3 = 8.",
+    "options": [
+      "8",
+      "5",
+      "3",
+      "6"
+    ],
+    "correct": [
+      0
+    ],
+    "code": "int x = 5 + 12 / 4 * 2 - 3;",
+    "priority": "High"
+  },
+  {
+    "id": "pps-004",
+    "unit": 2,
+    "type": "MCQ",
+    "topic": "Switch and break",
+    "prompt": "Predict the output.",
+    "answer": "Execution starts at case 2 and falls through to case 3, where break exits the switch.",
+    "options": [
+      "B",
+      "BCD",
+      "ABC",
+      "BC"
+    ],
+    "correct": [
+      3
+    ],
+    "code": "int x = 2;\nswitch(x) {\n    case 1: printf(\"A\"); break;\n    case 2: printf(\"B\");\n    case 3: printf(\"C\"); break;\n    default: printf(\"D\");\n}",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-005",
+    "unit": 3,
+    "type": "MCQ",
+    "topic": "Patterns",
+    "prompt": "Select the inner loop for a pattern with rows of 1, 2, 3 and 4 stars, when i runs from 1 to 4.",
+    "answer": "The number of stars must equal the current row number i.",
+    "options": [
+      "for(j=1;j<=4;j++) printf(\"*\");",
+      "for(j=1;j<=i;j++) printf(\"*\");",
+      "for(j=i;j<=4;j++) printf(\"*\");",
+      "for(j=1;j<i;j++) printf(\"*\");"
+    ],
+    "correct": [
+      1
+    ],
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-006",
+    "unit": 3,
+    "type": "True / false",
+    "topic": "Arrays",
+    "prompt": "For int a[10], a[10] is a valid access to the last element.",
+    "answer": "Valid indices are 0 to 9. Accessing a[10] is out of bounds.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      1
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "pps-007",
+    "unit": 4,
+    "type": "MCQ",
+    "topic": "Bubble sort",
+    "prompt": "First complete left-to-right pass of ascending bubble sort on 5, 1, 4, 2, 8?",
+    "answer": "5 swaps with 1, 4 and 2; no swap is required for the final pair 5 and 8.",
+    "options": [
+      "1, 2, 4, 5, 8",
+      "1, 5, 4, 2, 8",
+      "1, 4, 2, 5, 8",
+      "5, 1, 2, 4, 8"
+    ],
+    "correct": [
+      2
+    ],
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-008",
+    "unit": 4,
+    "type": "True / false",
+    "topic": "Binary search",
+    "prompt": "For an ascending sorted array, if the target exceeds the middle element, the middle and everything to its left may be excluded.",
+    "answer": "The excluded values are no greater than the middle, so all are smaller than the target.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correct": [
+      0
+    ],
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-009",
+    "unit": 5,
+    "type": "Multiple select",
+    "topic": "Dynamic memory",
+    "prompt": "Select every correct statement about dynamic memory allocation.",
+    "answer": "malloc does not initialize contents; calloc initializes all allocated bits to zero; realloc requests a new size. free does not set the caller pointer to NULL.",
+    "options": [
+      "malloc allocates uninitialized storage.",
+      "calloc initializes storage to all zero bits.",
+      "realloc can resize a block.",
+      "free automatically sets the caller pointer to NULL."
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "pps-010",
+    "unit": 5,
+    "type": "MCQ",
+    "topic": "File handling",
+    "prompt": "Which fopen mode adds new data to the end of an existing file without truncating it?",
+    "answer": "Append mode writes at the end. Write mode truncates; read-only mode cannot write; r+ need not append.",
+    "options": [
+      "\"w\"",
+      "\"r\"",
+      "\"r+\"",
+      "\"a\""
+    ],
+    "correct": [
+      3
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "pps-011",
+    "unit": 1,
+    "type": "Short theory",
+    "topic": "Computer architecture",
+    "prompt": "Differentiate compiler and interpreter.",
+    "answer": "Compiler translates code into another representation before execution; an interpreter executes or evaluates a program through an interpreter runtime. Some systems combine both approaches.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-012",
+    "unit": 1,
+    "type": "Short theory",
+    "topic": "Computer architecture",
+    "prompt": "Differentiate linker and loader.",
+    "answer": "The linker resolves symbols and combines object files/libraries. The loader maps executable code and data into memory and prepares execution.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-013",
+    "unit": 1,
+    "type": "Short theory",
+    "topic": "Algorithms",
+    "prompt": "Define algorithm and flowchart.",
+    "answer": "An algorithm is a finite sequence of unambiguous steps that solves a problem. A flowchart represents the steps graphically using symbols such as start/end, process, input/output, decision and arrows.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-014",
+    "unit": 1,
+    "type": "Short theory",
+    "topic": "Programming basics",
+    "prompt": "Distinguish syntax, logical and runtime errors.",
+    "answer": "Syntax errors violate grammatical rules (e.g. missing semicolon). Logical errors produce an incorrect result despite execution. Runtime errors occur during execution, such as failure to open a needed file; undefined behavior may or may not produce a visible error.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-015",
+    "unit": 1,
+    "type": "Short theory",
+    "topic": "Data types",
+    "prompt": "Name fundamental C data types.",
+    "answer": "char, int, float, double, void and _Bool (C99). Integer types may have signed/unsigned and short/long variants; sizeof gives implementation-specific storage size.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-016",
+    "unit": 1,
+    "type": "Short theory",
+    "topic": "Storage classes",
+    "prompt": "Explain four commonly taught storage classes.",
+    "answer": "auto: default block-local automatic storage. register: automatic storage with an optimization hint (address cannot be taken). static: static storage duration, or internal linkage for file-scope identifiers. extern: declares an entity whose definition may be elsewhere.",
+    "marks": 2,
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-017",
+    "unit": 2,
+    "type": "Short theory",
+    "topic": "Operators",
+    "prompt": "Explain precedence and associativity with examples.",
+    "answer": "Precedence groups operators of different strengths: 2+3*4 = 14. Associativity governs grouping at the same precedence: 12/3/2 = 2 (left grouping); a=b=3 groups right to left. It does not generally specify evaluation order.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-018",
+    "unit": 2,
+    "type": "Short theory",
+    "topic": "Type conversion",
+    "prompt": "Differentiate implicit and explicit conversion.",
+    "answer": "Implicit: compiler applies conversions, e.g. double x = 5; Explicit: programmer requests conversion, e.g. (double)5/2 equals 2.5.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-019",
+    "unit": 3,
+    "type": "Short theory",
+    "topic": "Loops",
+    "prompt": "Differentiate break and continue.",
+    "answer": "break exits the innermost loop or switch. continue skips the remainder of the current loop iteration and proceeds to the next iteration step.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-020",
+    "unit": 3,
+    "type": "Short theory",
+    "topic": "Loops",
+    "prompt": "Differentiate while and do-while.",
+    "answer": "while tests before its body and can run zero times. do-while tests after the body and therefore executes at least once.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-021",
+    "unit": 3,
+    "type": "Short theory",
+    "topic": "Structures",
+    "prompt": "Distinguish structure and array.",
+    "answer": "An array holds indexed elements of one type. A structure groups named members that may have different types.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-022",
+    "unit": 4,
+    "type": "Short theory",
+    "topic": "Recursion",
+    "prompt": "Define recursion and a base case.",
+    "answer": "Recursion is a function calling itself, directly or indirectly. A base case terminates recursion without another call; the recursive case must progress toward it.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-023",
+    "unit": 4,
+    "type": "Short theory",
+    "topic": "Binary search",
+    "prompt": "Differentiate linear and binary search.",
+    "answer": "Linear search scans items one by one and needs no ordering (O(n)). Binary search halves the remaining search interval in a sorted array (O(log n)).",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-024",
+    "unit": 5,
+    "type": "Short theory",
+    "topic": "Pointers",
+    "prompt": "Define pointer to pointer.",
+    "answer": "A pointer whose value points to another pointer. Example: int x=5; int *p=&x; int **pp=&p; **pp is 5.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-025",
+    "unit": 5,
+    "type": "Short theory",
+    "topic": "Self-referential structures",
+    "prompt": "Define a self-referential structure.",
+    "answer": "A structure containing a pointer to a structure of the same type. Example: struct Node { int data; struct Node *next; }; This is the basis of a linked-list node.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-026",
+    "unit": 5,
+    "type": "Short theory",
+    "topic": "Dynamic memory",
+    "prompt": "Differentiate malloc and calloc.",
+    "answer": "malloc(size) allocates uninitialized storage. calloc(count,size) allocates storage for the elements and sets all bits to zero. Both return NULL on allocation failure and successful allocations must eventually be freed.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-027",
+    "unit": 5,
+    "type": "Short theory",
+    "topic": "Macros",
+    "prompt": "What is a macro? Give an example.",
+    "answer": "A preprocessor substitution defined with #define, e.g. #define PI 3.14159 or #define SQUARE(x) ((x)*(x)). Avoid side-effecting arguments to such macros.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-028",
+    "unit": 5,
+    "type": "Short theory",
+    "topic": "Command-line arguments",
+    "prompt": "Explain command-line arguments.",
+    "answer": "int main(int argc, char *argv[]) receives argument count and argument strings; argv[0] is normally the program name and argv[argc] is NULL. Check argc before accessing arguments.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-029",
+    "unit": 3,
+    "type": "Short theory",
+    "topic": "Structures",
+    "prompt": "What is an enumerated data type?",
+    "answer": "enum defines named integer constants: enum Day { MON, TUE, WED }; default values are 0, 1, 2.",
+    "marks": 2,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-030",
+    "unit": 5,
+    "type": "Short theory",
+    "topic": "File handling",
+    "prompt": "Explain four file opening modes.",
+    "answer": "r: read existing file. w: write and truncate/create. a: append/create. r+: read and write existing file without truncating. Check fopen return value and fclose when finished.",
+    "marks": 2,
+    "priority": "High"
+  },
+  {
+    "id": "pps-031",
+    "unit": 2,
+    "type": "Code to output",
+    "topic": "Operators",
+    "prompt": "Predict the exact output.",
+    "answer": "Integer division gives 3 and remainder gives 1.",
+    "code": "int a=10, b=3;\nprintf(\"%d %d\", a/b, a%b);",
+    "expected": "3 1",
+    "priority": "High"
+  },
+  {
+    "id": "pps-032",
+    "unit": 2,
+    "type": "Code to output",
+    "topic": "Operators",
+    "prompt": "Predict the exact output.",
+    "answer": "Post-increment prints the old value (5) and increments to 6; pre-increment changes 6 to 7 before printing.",
+    "code": "int a=5;\nprintf(\"%d \", a++);\nprintf(\"%d\", ++a);",
+    "expected": "5 7",
+    "priority": "High"
+  },
+  {
+    "id": "pps-033",
+    "unit": 3,
+    "type": "Code to output",
+    "topic": "Loops",
+    "prompt": "Predict the exact output.",
+    "answer": "continue skips printing 3 and proceeds to the next iteration.",
+    "code": "for(int i=1;i<=5;i++) {\n    if(i==3) continue;\n    printf(\"%d \", i);\n}",
+    "expected": "1 2 4 5",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-034",
+    "unit": 3,
+    "type": "Code to output",
+    "topic": "Patterns",
+    "prompt": "Predict the exact output.",
+    "answer": "Each row displays the integers 1 through i.",
+    "code": "for(int i=1;i<=3;i++) {\n    for(int j=1;j<=i;j++) printf(\"%d \",j);\n    printf(\"\\n\");\n}",
+    "expected": "1\n1 2\n1 2 3",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-035",
+    "unit": 5,
+    "type": "Code to output",
+    "topic": "Pointers",
+    "prompt": "Predict the exact output.",
+    "answer": "Dereferencing p accesses a; the assignment updates a itself.",
+    "code": "int a=10;\nint *p=&a;\n*p=*p+5;\nprintf(\"%d\",a);",
+    "expected": "15",
+    "priority": "High"
+  },
+  {
+    "id": "pps-036",
+    "unit": 5,
+    "type": "Code to output",
+    "topic": "Macros",
+    "prompt": "Predict the exact output.",
+    "answer": "Expansion is 2+3*2+3 = 11. Parenthesize each argument and the whole expansion.",
+    "code": "#define SQUARE(x) x*x\n/* inside main */\nprintf(\"%d\", SQUARE(2+3));",
+    "expected": "11",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-037",
+    "unit": 4,
+    "type": "Code to output",
+    "topic": "Recursion",
+    "prompt": "Predict the exact output.",
+    "answer": "f(4)=4+3+2+1+0=10.",
+    "code": "int f(int n) {\n    if(n==0) return 0;\n    return n+f(n-1);\n}\n/* inside main */\nprintf(\"%d\", f(4));",
+    "expected": "10",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-038",
+    "unit": 3,
+    "type": "Code to output",
+    "topic": "Strings",
+    "prompt": "Predict the exact output.",
+    "answer": "strlen counts characters before the terminating null character.",
+    "code": "/* #include <string.h> */\nchar s[]=\"CHAMPAK\";\nprintf(\"%zu\",strlen(s));",
+    "expected": "7",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-039",
+    "unit": 3,
+    "type": "Output to code",
+    "topic": "Patterns",
+    "prompt": "Write a C program using loops to print this increasing stars.",
+    "answer": "Trace the outer loop by row and inner loop by printed character.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    for(int i=1;i<=5;i++){\n        for(int j=1;j<=i;j++) putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "*\n**\n***\n****\n*****"
+    },
+    "code": "*\n**\n***\n****\n*****",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-040",
+    "unit": 3,
+    "type": "Output to code",
+    "topic": "Patterns",
+    "prompt": "Write a C program using loops to print this decreasing stars.",
+    "answer": "Trace the outer loop by row and inner loop by printed character.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    for(int i=5;i>=1;i--){\n        for(int j=1;j<=i;j++) putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "*****\n****\n***\n**\n*"
+    },
+    "code": "*****\n****\n***\n**\n*",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-041",
+    "unit": 3,
+    "type": "Output to code",
+    "topic": "Patterns",
+    "prompt": "Write a C program using loops to print this increasing numbers.",
+    "answer": "Trace the outer loop by row and inner loop by printed character.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    for(int i=1;i<=5;i++){\n        for(int j=1;j<=i;j++) printf(\"%d\",j);\n        putchar('\\n');\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "1\n12\n123\n1234\n12345"
+    },
+    "code": "1\n12\n123\n1234\n12345",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-042",
+    "unit": 3,
+    "type": "Output to code",
+    "topic": "Patterns",
+    "prompt": "Write a C program using loops to print this repeated digits.",
+    "answer": "Trace the outer loop by row and inner loop by printed character.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    for(int i=1;i<=5;i++){\n        for(int j=1;j<=i;j++) printf(\"%d\",i);\n        putchar('\\n');\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "1\n22\n333\n4444\n55555"
+    },
+    "code": "1\n22\n333\n4444\n55555",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-043",
+    "unit": 3,
+    "type": "Output to code",
+    "topic": "Patterns",
+    "prompt": "Write a C program using loops to print this floyd's triangle.",
+    "answer": "Trace the outer loop by row and inner loop by printed character.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n=1;\n    for(int i=1;i<=4;i++){\n        for(int j=1;j<=i;j++) printf(\"%d%s\",n++,j==i?\"\":\" \");\n        putchar('\\n');\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "1\n2 3\n4 5 6\n7 8 9 10"
+    },
+    "code": "1\n2 3\n4 5 6\n7 8 9 10",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-044",
+    "unit": 3,
+    "type": "Output to code",
+    "topic": "Patterns",
+    "prompt": "Write a C program using loops to print this centered pyramid.",
+    "answer": "Trace the outer loop by row and inner loop by printed character.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    for(int i=1;i<=5;i++){\n        for(int j=0;j<5-i;j++) putchar(' ');\n        for(int j=0;j<2*i-1;j++) putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "    *\n   ***\n  *****\n *******\n*********"
+    },
+    "code": "    *\n   ***\n  *****\n *******\n*********",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-045",
+    "unit": 1,
+    "type": "Debugging",
+    "topic": "Programming basics",
+    "prompt": "Find and fix the input error.",
+    "answer": "scanf expects an int pointer for %d; &n supplies the address.",
+    "code": "int n;\nscanf(\"%d\", n);",
+    "solution": "int n;\nif (scanf(\"%d\", &n) != 1) return 1;",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-046",
+    "unit": 3,
+    "type": "Debugging",
+    "topic": "Loops",
+    "prompt": "Correct the loop.",
+    "answer": "The stray semicolon creates an empty loop whose condition never changes.",
+    "code": "int i=1;\nwhile(i<=10);\n{ printf(\"%d\",i); i++; }",
+    "solution": "int i=1;\nwhile(i<=10) { printf(\"%d \",i); i++; }",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-047",
+    "unit": 3,
+    "type": "Debugging",
+    "topic": "Arrays",
+    "prompt": "Correct the boundary error.",
+    "answer": "The valid indexes are 0–4, so use i<5.",
+    "code": "int a[5];\nfor(int i=0;i<=5;i++) scanf(\"%d\",&a[i]);",
+    "solution": "int a[5];\nfor(int i=0;i<5;i++) {\n    if(scanf(\"%d\",&a[i]) != 1) return 1;\n}",
+    "priority": "High"
+  },
+  {
+    "id": "pps-048",
+    "unit": 5,
+    "type": "Debugging",
+    "topic": "Pointers",
+    "prompt": "Correct the pointer usage.",
+    "answer": "An uninitialized pointer does not point to known valid storage.",
+    "code": "int *p;\n*p=50;",
+    "solution": "int x;\nint *p=&x;\n*p=50;",
+    "priority": "High"
+  },
+  {
+    "id": "pps-049",
+    "unit": 4,
+    "type": "Debugging",
+    "topic": "Recursion",
+    "prompt": "Fix the missing termination condition for nonnegative n.",
+    "answer": "Add a base case. Restrict inputs to nonnegative n small enough to fit int.",
+    "code": "int factorial(int n) { return n*factorial(n-1); }",
+    "solution": "int factorial(int n) {\n    if(n<=1) return 1;\n    return n*factorial(n-1);\n}",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-050",
+    "unit": 5,
+    "type": "Debugging",
+    "topic": "Macros",
+    "prompt": "Rewrite the macro to make SQUARE(2+3) equal 25.",
+    "answer": "Parentheses enforce grouping. Avoid passing side effects such as SQUARE(i++).",
+    "code": "#define SQUARE(x) x*x",
+    "solution": "#define SQUARE(x) ((x)*(x))",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-051",
+    "unit": 1,
+    "type": "Long theory",
+    "topic": "Computer architecture",
+    "prompt": "Draw and explain the architecture of a digital computer.",
+    "answer": "Input → CPU (control unit, ALU, registers) ↔ Main memory → Output. Secondary storage ↔ Main memory via I/O. Input accepts data; the control unit fetches/decodes instructions; ALU calculates; registers hold fast temporary values; memory stores programs and data; output presents results. The operating system manages resources. Draw arrows for data and control flow.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-052",
+    "unit": 1,
+    "type": "Long theory",
+    "topic": "Storage classes",
+    "prompt": "Explain four storage classes with examples.",
+    "answer": "auto int x=1; (block-local automatic). register int i; (optimization hint, no &i). static int counter; (retains value across calls; file-scope static also limits linkage). extern int total; (declaration of an external definition). Compare scope, lifetime, linkage and initialization. Static-duration objects default to zero; uninitialized automatic values are indeterminate.",
+    "marks": 7,
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-053",
+    "unit": 1,
+    "type": "Long theory",
+    "topic": "Computer architecture",
+    "prompt": "Explain stages from source code to executable.",
+    "answer": "Source (.c) → preprocessor expands #include/#define → compiler translates C → assembler emits object code (.o) → linker joins objects/libraries and resolves symbols → executable → loader maps it into memory. Discuss example syntax errors and linker errors.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-054",
+    "unit": 2,
+    "type": "Long theory",
+    "topic": "Operators",
+    "prompt": "Explain C operators with examples.",
+    "answer": "Arithmetic +,-,*,/,% (e.g. 7%3=1); relational <,<=,>,>=,==,!=; logical &&,||,!; bitwise &,|,^,~,<<,>>; assignment =,+=; prefix/postfix ++,-- ; conditional ?:; sizeof. Explain precedence and associativity and distinguish = from == and & from &&.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-055",
+    "unit": 2,
+    "type": "Long theory",
+    "topic": "Switch and break",
+    "prompt": "Explain conditional branching: if-else, nested if and switch.",
+    "answer": "if(condition) executes when nonzero; else handles the other branch. Nested decisions handle dependent conditions. switch tests an integer/enum expression against constant case labels, optionally default; break prevents fall-through. Show largest-of-three using if and calculator using switch.",
+    "marks": 7,
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-056",
+    "unit": 3,
+    "type": "Long theory",
+    "topic": "Loops",
+    "prompt": "Compare while, do-while and for using examples and flowcharts.",
+    "answer": "while tests before running: while(i<=5){...;i++;}. do-while tests after body and runs at least once. for(init;condition;update) is compact for counted iteration. Draw initialization → condition → body → update → condition (for/while), and body → condition for do-while. Explain break and continue.",
+    "marks": 7,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-057",
+    "unit": 3,
+    "type": "Long theory",
+    "topic": "Arrays",
+    "prompt": "Explain multidimensional arrays and memory representation.",
+    "answer": "int a[2][3] has 2 rows and 3 columns, stored in row-major order. a[i][j] has offset i*3+j in elements. Nested loops visit rows and columns; bounds must be respected. Example fill a with 1..6 and print row-wise. When passing an ordinary fixed-column array to a function, specify the column bound, e.g. void f(int a[][3], int rows).",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-058",
+    "unit": 3,
+    "type": "Long theory",
+    "topic": "Structures",
+    "prompt": "Explain structures and arrays of structures.",
+    "answer": "struct Student { int roll; char name[30]; float marks; }; A structure groups members; use s.roll or pointer->roll. struct Student a[5]; stores five records; a[i].marks accesses marks. Show reading bounded names and printing data. Padding may exist between members.",
+    "marks": 7,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-059",
+    "unit": 4,
+    "type": "Long theory",
+    "topic": "Functions",
+    "prompt": "Explain call by value and reference-style programming.",
+    "answer": "C passes every argument by value. void f(int x) receives a copy. To modify a caller variable, pass its address: void swap(int *a,int *b){int t=*a;*a=*b;*b=t;} then swap(&x,&y). Explain copy of pointer and dereferencing.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-060",
+    "unit": 4,
+    "type": "Long theory",
+    "topic": "Recursion",
+    "prompt": "Explain recursive functions using factorial.",
+    "answer": "factorial(0)=1; factorial(n)=n*factorial(n-1) for n>0. For 4, calls descend 4→3→2→1→0 and return 1→1→2→6→24. Base case and progress prevent unbounded recursion; uses O(n) call stack. Restrict n to representable range.",
+    "marks": 7,
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-061",
+    "unit": 4,
+    "type": "Long theory",
+    "topic": "Bubble sort",
+    "prompt": "Compare bubble, insertion and selection sort with examples and time complexity.",
+    "answer": "Bubble compares adjacent pairs each pass; with early exit, best O(n), worst O(n²), stable. Insertion places each element in a sorted prefix, best O(n), worst O(n²), stable with strict comparison. Selection selects minimum each pass, O(n²) comparisons even sorted, typical swap version unstable. All standard array implementations use O(1) auxiliary storage. On [3,1,2], bubble first pass → [1,2,3]; selection first pass → [1,3,2]; insertion first insertion → [1,3,2].",
+    "marks": 7,
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-062",
+    "unit": 5,
+    "type": "Long theory",
+    "topic": "Dynamic memory",
+    "prompt": "Explain dynamic memory allocation functions.",
+    "answer": "malloc(n*sizeof *p) gets uninitialized storage; calloc(n,sizeof *p) zeros bits; realloc(p,new_size) may resize/move a block; use temporary pointer to preserve old allocation on failure; free(p) releases it. Check size validity and allocation success. Do not dereference after free.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-063",
+    "unit": 5,
+    "type": "Long theory",
+    "topic": "Self-referential structures",
+    "prompt": "Explain pointers and self-referential structures with diagrams.",
+    "answer": "int x=3; int *p=&x; *p accesses x. A self-referential node: struct Node {int data; struct Node *next;}; diagram [data|next] → [data|next] → NULL. A pointer can refer to another node or NULL without embedding an entire same-type struct in itself. No linked list implementation required by syllabus.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-064",
+    "unit": 5,
+    "type": "Long theory",
+    "topic": "File handling",
+    "prompt": "Explain file handling functions and modes.",
+    "answer": "FILE *fp=fopen(\"data.txt\",\"w\"); check fp != NULL; fprintf(fp,\"Hello\\n\"); fclose(fp); use fgetc/fputc for characters, fgets/fputs for lines, fscanf/fprintf for formatted I/O, fread/fwrite for binary blocks. Modes r, w, a, r+, w+, a+ determine access/truncation/append. Check I/O return values.",
+    "marks": 7,
+    "priority": "High"
+  },
+  {
+    "id": "pps-065",
+    "unit": 1,
+    "type": "Programming",
+    "topic": "Algorithms",
+    "prompt": "Read three integers; find the largest. Write an algorithm and flowchart first.",
+    "answer": "Read → initialize max → compare b → compare c → display max.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a,b,c;\n    if(scanf(\"%d%d%d\",&a,&b,&c)!=3) return 1;\n    int max=a;\n    if(b>max) max=b;\n    if(c>max) max=c;\n    printf(\"%d\\n\",max);\n    return 0;\n}",
+    "sample": {
+      "input": "3 9 5",
+      "output": "9"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-066",
+    "unit": 1,
+    "type": "Programming",
+    "topic": "Algorithms",
+    "prompt": "Read principal, annual percentage rate and number of years; calculate simple and annually compounded interest.",
+    "answer": "Simple interest uses PRT/100; compound interest is final amount minus principal.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    double p,r; int y;\n    if(scanf(\"%lf%lf%d\",&p,&r,&y)!=3 || y<0) return 1;\n    double amount=p;\n    for(int i=0;i<y;i++) amount*=1+r/100;\n    printf(\"%.2f %.2f\\n\",p*r*y/100,amount-p);\n    return 0;\n}",
+    "sample": {
+      "input": "1000 10 2",
+      "output": "200.00 210.00"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-067",
+    "unit": 1,
+    "type": "Programming",
+    "topic": "Algorithms",
+    "prompt": "Convert a Celsius value to Fahrenheit.",
+    "answer": "Use real arithmetic to avoid integer truncation.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    double c;\n    if(scanf(\"%lf\",&c)!=1) return 1;\n    printf(\"%.2f\\n\",c*9.0/5+32);\n    return 0;\n}",
+    "sample": {
+      "input": "25",
+      "output": "77.00"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-068",
+    "unit": 1,
+    "type": "Programming",
+    "topic": "Algorithms",
+    "prompt": "Calculate area and perimeter of a rectangle, given its length and width.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    double l,w;\n    if(scanf(\"%lf%lf\",&l,&w)!=2 || l<0 || w<0) return 1;\n    printf(\"%.2f %.2f\\n\",l*w,2*(l+w));\n    return 0;\n}",
+    "sample": {
+      "input": "5 3",
+      "output": "15.00 16.00"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-069",
+    "unit": 1,
+    "type": "Programming",
+    "topic": "Algorithms",
+    "prompt": "Write an algorithm, flowchart and program to decide whether an integer is even or odd.",
+    "answer": "Start → input n → decision n%2==0? → Even or Odd → Stop.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if(scanf(\"%d\",&n)!=1) return 1;\n    puts(n%2==0?\"Even\":\"Odd\");\n    return 0;\n}",
+    "sample": {
+      "input": "7",
+      "output": "Odd"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-070",
+    "unit": 2,
+    "type": "Programming",
+    "topic": "Conditional branching",
+    "prompt": "Find the largest of four given integers.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a,b,c,d;\n    if(scanf(\"%d%d%d%d\",&a,&b,&c,&d)!=4) return 1;\n    int m=a;\n    if(b>m)m=b;\n    if(c>m)m=c;\n    if(d>m)m=d;\n    printf(\"%d\\n\",m);\n    return 0;\n}",
+    "sample": {
+      "input": "4 12 -2 3",
+      "output": "12"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-071",
+    "unit": 2,
+    "type": "Programming",
+    "topic": "Conditional branching",
+    "prompt": "Check whether a given year is a leap year.",
+    "answer": "Century years must be divisible by 400; other leap years by 4.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int y;\n    if(scanf(\"%d\",&y)!=1 || y<1) return 1;\n    puts((y%400==0 || (y%4==0 && y%100!=0))?\"Leap year\":\"Not a leap year\");\n    return 0;\n}",
+    "sample": {
+      "input": "2000",
+      "output": "Leap year"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-072",
+    "unit": 2,
+    "type": "Programming",
+    "topic": "Switch and break",
+    "prompt": "Write a menu-driven calculator. Read an operator (+, -, *, /) and two numbers.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    char op; double a,b;\n    if(scanf(\" %c%lf%lf\",&op,&a,&b)!=3) return 1;\n    switch(op){\n        case '+': printf(\"%.2f\\n\",a+b); break;\n        case '-': printf(\"%.2f\\n\",a-b); break;\n        case '*': printf(\"%.2f\\n\",a*b); break;\n        case '/': if(b==0) puts(\"Division by zero\"); else printf(\"%.2f\\n\",a/b); break;\n        default: puts(\"Invalid operator\");\n    }\n    return 0;\n}",
+    "sample": {
+      "input": "* 7 6",
+      "output": "42.00"
+    },
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-073",
+    "unit": 2,
+    "type": "Programming",
+    "topic": "Conditional branching",
+    "prompt": "Assign grades: A for 90–100, B for 75–89, C for 60–74, D for 40–59 and F otherwise. Reject invalid marks.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int m;\n    if(scanf(\"%d\",&m)!=1 || m<0 || m>100) return 1;\n    if(m>=90) puts(\"A\");\n    else if(m>=75) puts(\"B\");\n    else if(m>=60) puts(\"C\");\n    else if(m>=40) puts(\"D\");\n    else puts(\"F\");\n    return 0;\n}",
+    "sample": {
+      "input": "82",
+      "output": "B"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-074",
+    "unit": 2,
+    "type": "Programming",
+    "topic": "Conditional branching",
+    "prompt": "Find the roots of ax²+bx+c=0 for real coefficients, including complex roots.",
+    "answer": "Discriminant determines whether roots are real or complex. Link with -lm if required.",
+    "solution": "#include <stdio.h>\n#include <math.h>\nint main(void) {\n    double a,b,c;\n    if(scanf(\"%lf%lf%lf\",&a,&b,&c)!=3 || a==0) return 1;\n    double d=b*b-4*a*c;\n    if(d>=0) printf(\"%.2f %.2f\\n\",(-b+sqrt(d))/(2*a),(-b-sqrt(d))/(2*a));\n    else printf(\"%.2f +/- %.2fi\\n\",-b/(2*a),sqrt(-d)/fabs(2*a));\n    return 0;\n}",
+    "sample": {
+      "input": "1 -5 6",
+      "output": "3.00 2.00"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-075",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Loops",
+    "prompt": "Check whether an integer is prime.",
+    "answer": "A composite integer has a divisor no greater than its square root.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if(scanf(\"%d\",&n)!=1) return 1;\n    int prime=n>=2;\n    for(int i=2;prime && i<=n/i;i++) if(n%i==0) prime=0;\n    puts(prime?\"Prime\":\"Not prime\");\n    return 0;\n}",
+    "sample": {
+      "input": "29",
+      "output": "Prime"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-076",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Loops",
+    "prompt": "Print all primes from 1 through 100.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    for(int n=2;n<=100;n++){\n        int prime=1;\n        for(int i=2;i<=n/i;i++) if(n%i==0){prime=0;break;}\n        if(prime) printf(\"%d \",n);\n    }\n    puts(\"\");\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-077",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Loops",
+    "prompt": "Reverse a nonnegative integer up to 9 digits and check whether it is a palindrome.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if(scanf(\"%d\",&n)!=1 || n<0 || n>999999999) return 1;\n    int x=n, r=0;\n    do { r=r*10+x%10; x/=10; } while(x);\n    printf(\"%d %s\\n\",r,r==n?\"Palindrome\":\"Not palindrome\");\n    return 0;\n}",
+    "sample": {
+      "input": "12321",
+      "output": "12321 Palindrome"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-078",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Loops",
+    "prompt": "Check whether a three-digit number is an Armstrong number.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if(scanf(\"%d\",&n)!=1 || n<100 || n>999) return 1;\n    int sum=0;\n    for(int x=n;x;x/=10){int d=x%10;sum+=d*d*d;}\n    puts(sum==n?\"Armstrong\":\"Not Armstrong\");\n    return 0;\n}",
+    "sample": {
+      "input": "153",
+      "output": "Armstrong"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-079",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Loops",
+    "prompt": "Print the first n Fibonacci numbers (1 ≤ n ≤ 90). Start with 0, 1.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if(scanf(\"%d\",&n)!=1 || n<1 || n>90) return 1;\n    unsigned long long a=0,b=1;\n    for(int i=0;i<n;i++){printf(\"%llu \",a);unsigned long long c=a+b;a=b;b=c;}\n    puts(\"\");\n    return 0;\n}",
+    "sample": {
+      "input": "7",
+      "output": "0 1 1 2 3 5 8"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-080",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Arrays",
+    "prompt": "Read n (1–100) and n integers; find largest, smallest and average.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n,a[100];\n    if(scanf(\"%d\",&n)!=1 || n<1 || n>100) return 1;\n    for(int i=0;i<n;i++) if(scanf(\"%d\",&a[i])!=1) return 1;\n    int lo=a[0],hi=a[0]; double sum=0;\n    for(int i=0;i<n;i++){if(a[i]<lo)lo=a[i];if(a[i]>hi)hi=a[i];sum+=a[i];}\n    printf(\"%d %d %.2f\\n\",hi,lo,sum/n);\n    return 0;\n}",
+    "sample": {
+      "input": "5 4 8 -2 10 0",
+      "output": "10 -2 4.00"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-081",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Arrays",
+    "prompt": "Find the second-largest distinct integer from n (2–100) inputs; report if none exists.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int n,a[100];\n    if(scanf(\"%d\",&n)!=1 || n<2 || n>100) return 1;\n    for(int i=0;i<n;i++) if(scanf(\"%d\",&a[i])!=1) return 1;\n    int hi=a[0],second=0,found=0;\n    for(int i=1;i<n;i++) if(a[i]>hi)hi=a[i];\n    for(int i=0;i<n;i++) if(a[i]<hi && (!found || a[i]>second)){second=a[i];found=1;}\n    if(found) printf(\"%d\\n\",second); else puts(\"No distinct second largest\");\n    return 0;\n}",
+    "sample": {
+      "input": "5 9 9 4 6 2",
+      "output": "6"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-082",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Arrays",
+    "prompt": "Read two 2×2 matrices; print their sum and product.",
+    "answer": "Assume small integer entries so arithmetic fits int.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a[2][2],b[2][2];\n    for(int i=0;i<2;i++) for(int j=0;j<2;j++) if(scanf(\"%d\",&a[i][j])!=1) return 1;\n    for(int i=0;i<2;i++) for(int j=0;j<2;j++) if(scanf(\"%d\",&b[i][j])!=1) return 1;\n    puts(\"Sum\");\n    for(int i=0;i<2;i++){for(int j=0;j<2;j++)printf(\"%d \",a[i][j]+b[i][j]);puts(\"\");}\n    puts(\"Product\");\n    for(int i=0;i<2;i++){for(int j=0;j<2;j++){int s=0;for(int k=0;k<2;k++)s+=a[i][k]*b[k][j];printf(\"%d \",s);}puts(\"\");}\n    return 0;\n}",
+    "sample": {
+      "input": "1 2 3 4 5 6 7 8",
+      "output": "Sum\n6 8\n10 12\nProduct\n19 22\n43 50"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-083",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Arrays",
+    "prompt": "Read a 2×3 matrix and print its transpose.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a[2][3];\n    for(int i=0;i<2;i++)for(int j=0;j<3;j++)if(scanf(\"%d\",&a[i][j])!=1)return 1;\n    for(int j=0;j<3;j++){for(int i=0;i<2;i++)printf(\"%d \",a[i][j]);puts(\"\");}\n    return 0;\n}",
+    "sample": {
+      "input": "1 2 3 4 5 6",
+      "output": "1 4\n2 5\n3 6"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-084",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Strings",
+    "prompt": "Reverse a word of up to 99 characters without string-library functions.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    char s[100]; int n=0;\n    if(scanf(\"%99s\",s)!=1) return 1;\n    while(s[n]) n++;\n    for(int i=n-1;i>=0;i--) putchar(s[i]);\n    puts(\"\");\n    return 0;\n}",
+    "sample": {
+      "input": "champak",
+      "output": "kapmahc"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-085",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Strings",
+    "prompt": "Check whether a word of up to 99 characters is a palindrome.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char s[100];\n    if(scanf(\"%99s\",s)!=1) return 1;\n    size_t n=strlen(s); int ok=1;\n    for(size_t i=0;i<n/2;i++) if(s[i]!=s[n-1-i]){ok=0;break;}\n    puts(ok?\"Palindrome\":\"Not palindrome\");\n    return 0;\n}",
+    "sample": {
+      "input": "level",
+      "output": "Palindrome"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-086",
+    "unit": 3,
+    "type": "Programming",
+    "topic": "Structures",
+    "prompt": "Read roll number, single-word name and marks for five students; display all records.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    struct Student {int roll; char name[30]; float marks;} a[5];\n    for(int i=0;i<5;i++) if(scanf(\"%d%29s%f\",&a[i].roll,a[i].name,&a[i].marks)!=3) return 1;\n    for(int i=0;i<5;i++) printf(\"%d %s %.1f\\n\",a[i].roll,a[i].name,a[i].marks);\n    return 0;\n}",
+    "sample": {
+      "input": "1 Champak 85\n2 Anita 91\n3 Basanti 77\n4 Ravi 62\n5 Meena 80",
+      "output": "1 Champak 85.0\n2 Anita 91.0\n3 Basanti 77.0\n4 Ravi 62.0\n5 Meena 80.0"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-087",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Recursion",
+    "prompt": "Calculate factorial recursively for n from 0 through 20.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nunsigned long long fact(int n){return n<=1?1:n*fact(n-1);}\nint main(void) {\n    int n; if(scanf(\"%d\",&n)!=1 || n<0 || n>20)return 1; printf(\"%llu\\n\",fact(n));\n    return 0;\n}",
+    "sample": {
+      "input": "5",
+      "output": "120"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-088",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Recursion",
+    "prompt": "Find the GCD of two nonnegative integers using recursion.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nint gcd(int a,int b){return b==0?a:gcd(b,a%b);}\nint main(void) {\n    int a,b; if(scanf(\"%d%d\",&a,&b)!=2 || a<0 || b<0 || (a==0&&b==0)) return 1; printf(\"%d\\n\",gcd(a,b));\n    return 0;\n}",
+    "sample": {
+      "input": "24 36",
+      "output": "12"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-089",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Functions",
+    "prompt": "Pass an array to a function and return its maximum element.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nint max(int a[],int n){int m=a[0];for(int i=1;i<n;i++)if(a[i]>m)m=a[i];return m;}\nint main(void) {\n    int n,a[100]; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; for(int i=0;i<n;i++)if(scanf(\"%d\",&a[i])!=1)return 1; printf(\"%d\\n\",max(a,n));\n    return 0;\n}",
+    "sample": {
+      "input": "4 2 8 1 3",
+      "output": "8"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-090",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Functions",
+    "prompt": "Swap two integers using pointers.",
+    "answer": "C passes pointer values to the function; dereferencing modifies the caller objects.",
+    "solution": "#include <stdio.h>\nvoid swap(int *a,int *b){int t=*a;*a=*b;*b=t;}\nint main(void) {\n    int a,b; if(scanf(\"%d%d\",&a,&b)!=2)return 1; swap(&a,&b); printf(\"%d %d\\n\",a,b);\n    return 0;\n}",
+    "sample": {
+      "input": "10 20",
+      "output": "20 10"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-091",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Linear search",
+    "prompt": "Read n, n integers and a target. Return index of its first occurrence or -1.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nint search(int a[],int n,int x){for(int i=0;i<n;i++)if(a[i]==x)return i;return -1;}\nint main(void) {\n    int n,a[100],x; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; for(int i=0;i<n;i++)if(scanf(\"%d\",&a[i])!=1)return 1; if(scanf(\"%d\",&x)!=1)return 1; printf(\"%d\\n\",search(a,n,x));\n    return 0;\n}",
+    "sample": {
+      "input": "5 18 7 31 24 9 24",
+      "output": "3"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-092",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Binary search",
+    "prompt": "Read n, n ascending sorted integers and target. Return a matching index or -1.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nint search(int a[],int n,int x){int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==x)return m;if(a[m]<x)l=m+1;else r=m-1;}return -1;}\nint main(void) {\n    int n,a[100],x; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; for(int i=0;i<n;i++){if(scanf(\"%d\",&a[i])!=1)return 1;if(i>0&&a[i]<a[i-1])return 1;} if(scanf(\"%d\",&x)!=1)return 1; printf(\"%d\\n\",search(a,n,x));\n    return 0;\n}",
+    "sample": {
+      "input": "7 3 7 12 18 24 31 40 31",
+      "output": "5"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-093",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Bubble sort",
+    "prompt": "Implement ascending bubble sort on a user-entered array.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nvoid sort(int a[],int n){for(int i=0;i<n-1;i++){int swapped=0;for(int j=0;j<n-1-i;j++)if(a[j]>a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;swapped=1;}if(!swapped)break;}}\nint main(void) {\n    int n,a[100]; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; for(int i=0;i<n;i++)if(scanf(\"%d\",&a[i])!=1)return 1; sort(a,n); for(int i=0;i<n;i++)printf(\"%d \",a[i]);puts(\"\");\n    return 0;\n}",
+    "sample": {
+      "input": "8 7 3 8 5 9 2 4 6",
+      "output": "2 3 4 5 6 7 8 9"
+    },
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-094",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Selection sort",
+    "prompt": "Implement ascending selection sort on a user-entered array.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nvoid sort(int a[],int n){for(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[m];a[m]=a[i];a[i]=t;}}\nint main(void) {\n    int n,a[100]; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; for(int i=0;i<n;i++)if(scanf(\"%d\",&a[i])!=1)return 1; sort(a,n); for(int i=0;i<n;i++)printf(\"%d \",a[i]);puts(\"\");\n    return 0;\n}",
+    "sample": {
+      "input": "8 7 3 8 5 9 2 4 6",
+      "output": "2 3 4 5 6 7 8 9"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-095",
+    "unit": 4,
+    "type": "Programming",
+    "topic": "Insertion sort",
+    "prompt": "Implement ascending insertion sort on a user-entered array.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\nvoid sort(int a[],int n){for(int i=1;i<n;i++){int key=a[i],j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];j--;}a[j+1]=key;}}\nint main(void) {\n    int n,a[100]; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; for(int i=0;i<n;i++)if(scanf(\"%d\",&a[i])!=1)return 1; sort(a,n); for(int i=0;i<n;i++)printf(\"%d \",a[i]);puts(\"\");\n    return 0;\n}",
+    "sample": {
+      "input": "8 7 3 8 5 9 2 4 6",
+      "output": "2 3 4 5 6 7 8 9"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-096",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "Pointers",
+    "prompt": "Read n and n integers; calculate their sum using pointer arithmetic.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    int a[100],n; long long sum=0;\n    if(scanf(\"%d\",&n)!=1 || n<1 || n>100) return 1;\n    for(int *p=a;p<a+n;p++){if(scanf(\"%d\",p)!=1)return 1;sum+=*p;}\n    printf(\"%lld\\n\",sum);\n    return 0;\n}",
+    "sample": {
+      "input": "4 3 4 5 6",
+      "output": "18"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-097",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "Dynamic memory",
+    "prompt": "Allocate memory for n integers using malloc and calculate their sum, then release the memory.",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n; if(scanf(\"%d\",&n)!=1||n<1||n>100000)return 1;\n    int *a=malloc((size_t)n*sizeof *a); if(!a)return 1;\n    long long sum=0;\n    for(int i=0;i<n;i++){if(scanf(\"%d\",&a[i])!=1){free(a);return 1;}sum+=a[i];}\n    printf(\"%lld\\n\",sum); free(a);\n    return 0;\n}",
+    "sample": {
+      "input": "5 1 2 3 4 5",
+      "output": "15"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-098",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "Dynamic memory",
+    "prompt": "Allocate three integers using calloc, then resize to five and initialize the additional elements to 4 and 5.",
+    "answer": "Use a temporary pointer for realloc so the original allocation is not lost.",
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=calloc(3,sizeof *p); if(!p)return 1;\n    p[0]=1;p[1]=2;p[2]=3;\n    int *q=realloc(p,5*sizeof *p); if(!q){free(p);return 1;}\n    p=q; p[3]=4;p[4]=5;\n    for(int i=0;i<5;i++)printf(\"%d \",p[i]); puts(\"\"); free(p);\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "1 2 3 4 5"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-099",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "Self-referential structures",
+    "prompt": "Declare and demonstrate a self-referential structure representing a node (no list implementation).",
+    "answer": "Compare your approach, inputs, output and boundary cases with the model solution.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    struct Node {int data; struct Node *next;};\n    struct Node node={42,NULL};\n    printf(\"%d %s\\n\",node.data,node.next==NULL?\"NULL\":\"Linked\");\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "42 NULL"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-100",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "File handling",
+    "prompt": "Write two lines to data.txt using standard C file I/O.",
+    "answer": "Expected file contents: First line followed by Second line, each on its own line.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    FILE *f=fopen(\"data.txt\",\"w\");\n    if(!f) return 1;\n    if(fputs(\"First line\\nSecond line\\n\",f)==EOF){fclose(f);return 1;}\n    if(fclose(f)==EOF)return 1;\n    puts(\"Saved\");\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "Saved"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-101",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "File handling",
+    "prompt": "Copy source.txt to copy.txt byte for byte. Prepare source.txt before running.",
+    "answer": "Prepare source.txt containing any text. Compare copied bytes with the original.",
+    "solution": "#include <stdio.h>\n\nint main(void) {\n    FILE *in=fopen(\"source.txt\",\"rb\");\n    if(!in)return 1;\n    FILE *out=fopen(\"copy.txt\",\"wb\"); if(!out){fclose(in);return 1;}\n    int c; while((c=fgetc(in))!=EOF)if(fputc(c,out)==EOF){fclose(in);fclose(out);return 1;}\n    int failed=ferror(in); fclose(in); if(fclose(out)==EOF)failed=1;\n    if(failed)return 1;\n    puts(\"Copied\");\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "Copied"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-102",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "File handling",
+    "prompt": "Count characters, whitespace-separated words, and newline characters in data.txt.",
+    "answer": "For data.txt containing Hello\\nWorld\\n, expect 12 characters, 2 words and 2 newline characters.",
+    "solution": "#include <stdio.h>\n#include <ctype.h>\nint main(void) {\n    FILE *f=fopen(\"data.txt\",\"r\"); if(!f)return 1;\n    int c,inword=0; long chars=0,words=0,lines=0;\n    while((c=fgetc(f))!=EOF){chars++;if(c=='\\n')lines++;if(isspace((unsigned char)c))inword=0;else if(!inword){words++;inword=1;}}\n    int failed=ferror(f);fclose(f);if(failed)return 1;\n    printf(\"%ld %ld %ld\\n\",chars,words,lines);\n    return 0;\n}",
+    "sample": {
+      "input": "",
+      "output": "12 2 2"
+    },
+    "priority": "High"
+  },
+  {
+    "id": "pps-103",
+    "unit": 5,
+    "type": "Programming",
+    "topic": "Command-line arguments",
+    "prompt": "Accept two integers through command-line arguments (bounded to -1000000000 through 1000000000) and print their sum.",
+    "answer": "Example invocation: ./program 15 27 → 42.",
+    "solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(int argc,char *argv[]){\n    if(argc!=3)return 1;\n    char *e1,*e2;\n    long a=strtol(argv[1],&e1,10),b=strtol(argv[2],&e2,10);\n    if(e1==argv[1]||e2==argv[2]||*e1||*e2||a<-1000000000L||a>1000000000L||b<-1000000000L||b>1000000000L)return 1;\n    printf(\"%ld\\n\",a+b);\n    return 0;\n}",
+    "sample": {
+      "input": "Command-line arguments: 15 27",
+      "output": "42"
+    },
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-104",
+    "unit": 4,
+    "type": "Dry run",
+    "topic": "Linear search",
+    "prompt": "Trace linear search for 24 in [18,7,31,24,9]. State all visited indices.",
+    "answer": "Compare index 0:18, 1:7, 2:31, 3:24 (found). Return index 3; four comparisons.",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-105",
+    "unit": 4,
+    "type": "Dry run",
+    "topic": "Binary search",
+    "prompt": "Trace binary search for 31 in [3,7,12,18,24,31,40].",
+    "answer": "low=0 high=6 mid=3 → 18 smaller; low=4 high=6 mid=5 → 31 found. Index 5, two comparisons.",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-106",
+    "unit": 4,
+    "type": "Dry run",
+    "topic": "Bubble sort",
+    "prompt": "Show all passes of ascending bubble sort on [7,3,8,5,9,2,4,6].",
+    "answer": "Pass 1: 3 7 5 8 2 4 6 9\nPass 2: 3 5 7 2 4 6 8 9\nPass 3: 3 5 2 4 6 7 8 9\nPass 4: 3 2 4 5 6 7 8 9\nPass 5: 2 3 4 5 6 7 8 9\nPass 6: unchanged → early exit.",
+    "priority": "Very high"
+  },
+  {
+    "id": "pps-107",
+    "unit": 4,
+    "type": "Dry run",
+    "topic": "Selection sort",
+    "prompt": "Trace ascending selection sort on [64,25,12,22,11].",
+    "answer": "Pass 1: 11 25 12 22 64\nPass 2: 11 12 25 22 64\nPass 3: 11 12 22 25 64\nPass 4: 11 12 22 25 64",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-108",
+    "unit": 4,
+    "type": "Dry run",
+    "topic": "Insertion sort",
+    "prompt": "Trace ascending insertion sort on [9,5,1,4,3].",
+    "answer": "Insert 5: 5 9 1 4 3\nInsert 1: 1 5 9 4 3\nInsert 4: 1 4 5 9 3\nInsert 3: 1 3 4 5 9",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-109",
+    "unit": 4,
+    "type": "Dry run",
+    "topic": "Recursion",
+    "prompt": "Draw the call stack for factorial(5), using factorial(0)=1.",
+    "answer": "Push calls: 5 → 4 → 3 → 2 → 1 → 0. Return values: 1 → 1 → 2 → 6 → 24 → 120.",
+    "priority": "Standard"
+  },
+  {
+    "id": "pps-110",
+    "unit": 3,
+    "type": "Dry run",
+    "topic": "Arrays",
+    "prompt": "Multiply matrices [[1,2],[3,4]] and [[5,6],[7,8]] by hand.",
+    "answer": "c00=1*5+2*7=19; c01=1*6+2*8=22; c10=3*5+4*7=43; c11=3*6+4*8=50. Result [[19,22],[43,50]].",
+    "priority": "High"
+  }
+]
