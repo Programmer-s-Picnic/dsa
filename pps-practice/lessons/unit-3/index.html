@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Champak Roy"><title>AKTU PPS Unit 3: Loops, arrays, strings and structures | Learn With Champak</title><meta name="description" content="If a teacher wants to enter marks for 50 students, writing 50 separate input statements is wasteful. Loops repeat instructions, arrays hold many values of one type, and structures group related fields of different types."><link rel="canonical" href="https://dsa.learnwithchampak.live/pps-practice/lessons/unit-3/"><meta property="og:title" content="AKTU PPS Unit 3: Loops, arrays, strings and structures"><meta property="og:description" content="If a teacher wants to enter marks for 50 students, writing 50 separate input statements is wasteful. Loops repeat instructions, arrays hold many values of one type, and structures group related fields of different types."><meta property="og:url" content="https://dsa.learnwithchampak.live/pps-practice/lessons/unit-3/"><link rel="stylesheet" href="../lesson.css"></head><body><a class="skip" href="#content">Skip to lesson</a><header><nav class="wrap top"><a class="brand" href="/"><span>Programmer's Picnic</span><small>Learn With Champak</small></a><div class="nav"><a href="../">All five lessons</a><a href="../../">Practice questions</a><a href="/aktu-papers/">AKTU papers</a><a href="https://editor.learnwithchampak.live/c-cpp/" target="_blank" rel="noopener">C/C++ editor</a></div></nav></header><section class="hero"><div class="wrap"><div class="kicker">BCS101 / BCS201 · AKTU · Unit 3 of 5</div><h1>Loops, arrays, strings and structures</h1><p class="lead">If a teacher wants to enter marks for 50 students, writing 50 separate input statements is wasteful. Loops repeat instructions, arrays hold many values of one type, and structures group related fields of different types.</p><div class="actions"><a class="button primary" href="../../?unit=3">Practise Unit 3 · 33 questions</a><a class="button" href="https://editor.learnwithchampak.live/c-cpp/" target="_blank" rel="noopener">Open C/C++ editor</a></div><nav class="unitnav" aria-label="Syllabus units"><a href="../unit-1/">Unit 1</a><a href="../unit-2/">Unit 2</a><a href="../unit-3/" aria-current="page">Unit 3</a><a href="../unit-4/">Unit 4</a><a href="../unit-5/">Unit 5</a></nav></div></section><main class="wrap layout" id="content"><aside class="side"><h2>In this lesson</h2><ol><li><a href="#goals">Learning outcomes</a></li><li><a href="#topic-1">Why loops? while, do-while and for</a></li><li><a href="#topic-2">Nested loops and control transfers</a></li><li><a href="#topic-3">One-dimensional arrays</a></li><li><a href="#topic-4">Two-dimensional arrays and matrices</a></li><li><a href="#topic-5">Character arrays and strings</a></li><li><a href="#topic-6">Structures, unions and enumerations</a></li><li><a href="#topic-7">Passing arrays to functions</a></li><li><a href="#check">Self-check</a></li><li><a href="#tasks">Programming assignments</a></li><li><a href="#summary">Summary</a></li></ol></aside><article class="article"><section class="panel" id="goals"><h2>What you will learn</h2><ul><li>Use while, do-while, for and nested loops; trace their state.</li><li>Manipulate one- and two-dimensional arrays and C strings.</li><li>Model student data with structures, unions and enumerations.</li><li>Pass arrays together with their lengths to functions.</li></ul></section><section class="panel" id="topic-1"><h2>Why loops? while, do-while and for</h2><p>Every loop needs an initialization, a condition, a body and some progress toward termination. A while loop tests first; a do-while tests after the body, so the body runs at least once. A for loop brings initialization, condition and update into one header; it is convenient when iteration count is known. A missing or wrong update can cause an infinite loop.</p><div class="diagram"><div>Initialize i = 1</div><b>→</b><div>Test i ≤ 5</div><b>→</b><div>Body: use i</div><b>→</b><div>i++<br><small>return to test</small></div></div><p>The false branch exits. For a do-while, move the condition after the body. A for loop may maintain two variables with the comma operator: <code>for (int i=0, j=4; i&lt;j; ++i, --j)</code>.</p><div class="tablewrap"><table><tr><th>i</th><th>sum before</th><th>sum after adding i</th></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>3</td></tr><tr><td>3</td><td>3</td><td>6</td></tr><tr><td>4</td><td>6</td><td>10</td></tr><tr><td>5</td><td>10</td><td>15</td></tr></table></div><div class="example"><header><h3>Sum 1 to 5 using three loop forms</h3><button type="button" data-copy="code-1-1">Copy code</button></header><pre><code id="code-1-1">#include &lt;stdio.h&gt;
+int main(void) {
+    int i = 1, sum = 0;
+    while (i &lt;= 5) {
+        sum += i++;
+    }
+    printf(&quot;%d\n&quot;, sum);
+    i = 1;
+    sum = 0;
+    do {
+        sum += i++;
+    } while (i &lt;= 5);
+    printf(&quot;%d\n&quot;, sum);
+    sum = 0;
+    for (i = 1; i &lt;= 5; i++) sum += i;
+    printf(&quot;%d\n&quot;, sum);
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>15
+15
+15</pre></div></div><p>All three produce the same result here, but a do-while would still execute once if the initial condition were false.</p></div></section><section class="panel" id="topic-2"><h2>Nested loops and control transfers</h2><p>In a nested loop the inner loop runs again for every outer iteration. Use it for tables, matrices and patterns. <code>break</code> exits the nearest loop (or switch). <code>continue</code> skips to the next iteration (for a for loop the update still runs). <code>goto label;</code> jumps to a matching label in the same function; prefer structured loops and conditions for ordinary repetition. A goto into a scope containing a variable-length array is not allowed.</p><div class="example"><header><h3>Star pattern and skip even numbers</h3><button type="button" data-copy="code-2-1">Copy code</button></header><pre><code id="code-2-1">#include &lt;stdio.h&gt;
+int main(void) {
+    for (int row = 1; row &lt;= 4; row++) {
+        for (int col = 1; col &lt;= row; col++)
+            putchar('*');
+        putchar('\n');
+    }
+    for (int i = 1; i &lt;= 7; i++) {
+        if (i % 2 == 0) continue;
+        if (i == 7) break;
+        printf(&quot;%d\n&quot;, i);
+    }
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>*
+**
+***
+****
+1
+3
+5</pre></div></div><p>row controls the number of stars. The inner loop resets col for each row. The second loop skips 2, 4, 6 and terminates at 7.</p></div></section><section class="panel" id="topic-3"><h2>One-dimensional arrays</h2><p>An array is a contiguous group of elements of one type. <code>int marks[5] = {70, 45, 90, 65, 80};</code> creates five integers. Indices start at zero and the last valid index is length − 1. The address of element i is the base address plus i times the element size. Access beyond an array's bounds is undefined behavior.</p><div class="array"><div><small>0</small><b>70</b></div><div><small>1</small><b>45</b></div><div><small>2</small><b>90</b></div><div><small>3</small><b>65</b></div><div><small>4</small><b>80</b></div></div><p>To find a maximum, start with the first actual element and scan the remainder. Starting at zero is incorrect when all values are negative. To insert or delete an element in a fixed-capacity array, shift elements and maintain a separate logical length; do not exceed the capacity.</p><div class="example"><header><h3>Array total, maximum and reverse</h3><button type="button" data-copy="code-3-1">Copy code</button></header><pre><code id="code-3-1">#include &lt;stdio.h&gt;
+int main(void) {
+    int a[] = {70,45,90,65,80};
+    int n = (int)(sizeof a / sizeof a[0]);
+    int total = 0, max = a[0];
+    for (int i = 0; i &lt; n; ++i) {
+        total += a[i];
+        if (a[i] &gt; max) max = a[i];
+    }
+    printf(&quot;Total=%d Max=%d\n&quot;, total, max);
+    for (int i = n - 1; i &gt;= 0; --i)
+        printf(&quot;%d%s&quot;, a[i], i ? &quot; &quot; : &quot;\n&quot;);
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>Total=350 Max=90
+80 65 90 45 70</pre></div></div><p>On each iteration total grows by a[i]; max changes only when the current mark exceeds it. sizeof a / sizeof a[0] works here because a is an actual array, not a function parameter.</p></div></section><section class="panel" id="topic-4"><h2>Two-dimensional arrays and matrices</h2><p><code>int m[2][3]</code> stores two rows of three integers, in row-major order: all of row zero, then all of row one. Offset in elements for m[r][c] is r × column_count + c. A matrix addition requires the same dimensions; multiplication requires columns of the first equal rows of the second.</p><div class="matrix"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div><p>Transpose exchanges row and column indices; this 2×3 matrix becomes 3×2. For multiplication, each result entry is a sum of products over the shared dimension.</p><div class="example"><header><h3>Transpose a 2 × 3 matrix</h3><button type="button" data-copy="code-4-1">Copy code</button></header><pre><code id="code-4-1">#include &lt;stdio.h&gt;
+int main(void) {
+    int a[2][3] = {{1,2,3}, {4,5,6}};
+    int t[3][2];
+    for (int r=0; r&lt;2; r++)
+        for (int c=0; c&lt;3; c++)
+            t[c][r] = a[r][c];
+    for (int r=0; r&lt;3; r++)
+        printf(&quot;%d %d\n&quot;, t[r][0], t[r][1]);
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>1 4
+2 5
+3 6</pre></div></div><p>a[1][2] = 6 moves to t[2][1]. The row and column loops must use the dimensions of the matrix being accessed.</p></div></section><section class="panel" id="topic-5"><h2>Character arrays and strings</h2><p>A C string is an array of char with a terminating null character <code>\0</code> (value zero), distinct from character <code>'0'</code>. The five-letter word "Anita" needs at least six chars.</p><div class="array"><div><small>0</small><b>A</b></div><div><small>1</small><b>n</b></div><div><small>2</small><b>i</b></div><div><small>3</small><b>t</b></div><div><small>4</small><b>a</b></div><div><small>5</small><b>\0</b></div></div><p><code>char name[20] = "Anita";</code> allows space for more characters. Use <code>fgets</code> to read a bounded line (may retain newline); <code>scanf("%19s", name)</code> reads a bounded word, stopping at whitespace. Never read an unbounded string. Do not modify a string literal.</p><div class="example"><header><h3>Manual length and vowel count</h3><button type="button" data-copy="code-5-1">Copy code</button></header><pre><code id="code-5-1">#include &lt;stdio.h&gt;
+int main(void) {
+    char text[] = &quot;Anita&quot;;
+    int count=0, len=0;
+    for (; text[len] != '\0'; ++len) {
+        char ch = text[len];
+        if (ch=='a'||ch=='A'||ch=='e'||ch=='E'||
+            ch=='i'||ch=='I'||ch=='o'||ch=='O'||
+            ch=='u'||ch=='U') count++;
+    }
+    printf(&quot;Length=%d Vowels=%d\n&quot;, len, count);
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>Length=5 Vowels=3</pre></div></div><p>The terminating null is not part of the length. A loop scans characters one by one.</p></div></section><section class="panel" id="topic-6"><h2>Structures, unions and enumerations</h2><p>A structure combines named fields of potentially different types into one object. Think of a student record: roll number, name, marks. Use dot notation on an object. Arrays of structures hold many records. A union shares one storage area among members; its size accommodates the largest member and alignment. Normally read the same member you last stored. A structure has storage for all members (and possible padding). An enum defines named integer constants, useful for categories.</p><div class="tablewrap"><table><thead><tr><th>Construct</th><th>Storage / purpose</th></tr></thead><tbody><tr><td>struct</td><td>All fields can hold values simultaneously</td></tr><tr><td>union</td><td>Members overlap; use an explicit tag when needed</td></tr><tr><td>enum</td><td>Names for integral categories such as PASS or FAIL</td></tr></tbody></table></div><div class="example"><header><h3>Student records and a tagged value</h3><button type="button" data-copy="code-6-1">Copy code</button></header><pre><code id="code-6-1">#include &lt;stdio.h&gt;
+enum Result { FAIL, PASS };
+struct Student {
+    int roll;
+    char name[20];
+    int marks;
+};
+union Number {
+    int i;
+    double d;
+};
+int main(void) {
+    struct Student s[] = {
+        {1, &quot;Anita&quot;, 82}, {2, &quot;Champak&quot;, 37}
+    };
+    for (int i=0; i&lt;2; ++i) {
+        enum Result r = s[i].marks &gt;= 40 ? PASS : FAIL;
+        printf(&quot;%d %s %s\n&quot;, s[i].roll, s[i].name,
+               r == PASS ? &quot;Pass&quot; : &quot;Fail&quot;);
+    }
+    union Number n;
+    n.i = 10;
+    printf(&quot;%d\n&quot;, n.i);
+    n.d = 2.5;
+    printf(&quot;%.1f\n&quot;, n.d);
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>1 Anita Pass
+2 Champak Fail
+10
+2.5</pre></div></div><p>Each structure stores roll, name and marks at once. The union's two differently typed representations share memory; we read only the member most recently written.</p></div></section><section class="panel" id="topic-7"><h2>Passing arrays to functions</h2><p>In a parameter list, <code>int a[]</code> is adjusted to <code>int *a</code>. The function receives an address value rather than a copy of the whole array; it cannot determine the original length using sizeof on that parameter. Supply the length separately and declare read-only inputs with const. To pass a fixed-column 2D array, include its column count in the parameter type.</p><div class="example"><header><h3>Separate the sum logic into a function</h3><button type="button" data-copy="code-7-1">Copy code</button></header><pre><code id="code-7-1">#include &lt;stdio.h&gt;
+int sum(const int a[], int n) {
+    int total = 0;
+    for (int i=0; i&lt;n; ++i) total += a[i];
+    return total;
+}
+int main(void) {
+    int marks[] = {4, 9, 12};
+    printf(&quot;%d\n&quot;, sum(marks, 3));
+    return 0;
+}</code></pre><div class="samples"><div class="sample"><strong>Expected output</strong><pre>25</pre></div></div><p>The function scans just n elements. const prevents it from changing the marks via a.</p></div></section><section class="panel" id="check"><h2>Check your understanding</h2><p>Attempt each question before revealing the answer.</p><details class="check"><summary>How many times does do-while execute if its first condition is false?</summary><p>Once.</p></details><details class="check"><summary>What is the last valid index of int a[10]?</summary><p>9.</p></details><details class="check"><summary>How many chars are required for the C string &quot;Varanasi&quot;?</summary><p>9 including the null terminator.</p></details><details class="check"><summary>Why pass array length to a function?</summary><p>The array parameter is adjusted to pointer type, so the original element count is not available from sizeof.</p></details></section><section class="panel" id="tasks"><h2>Programming assignments</h2><ol><li>Generate a multiplication table and a triangle of numbers using nested loops.</li><li>Read n marks with 1 ≤ n ≤ 100, compute min, max, mean, and reverse their display.</li><li>Write matrix addition and multiplication for small fixed-size matrices.</li><li>Create a student record array; find the student with the highest marks.</li></ol><p>Write the algorithm first, dry-run it, and then code. Test a normal case and at least one edge case. Use the <a href="https://editor.learnwithchampak.live/c-cpp/" target="_blank" rel="noopener">C/C++ editor</a> or a local C compiler.</p></section><section class="panel" id="summary"><h2>Summary and exam revision</h2><ul><li>Use while, do-while, for and nested loops; trace their state.</li><li>Manipulate one- and two-dimensional arrays and C strings.</li><li>Model student data with structures, unions and enumerations.</li><li>Pass arrays together with their lengths to functions.</li></ul><p>For a theory answer include a definition, explanation, example or diagram, and key limitations. For a programming question include algorithm, correct C code, dry run and expected output.</p><a class="button primary" href="../../?unit=3">Start the Unit 3 quiz</a></section><nav class="pager" aria-label="Lesson navigation"><a class="button" href="../unit-2/">← Unit 2</a><a class="button primary" href="../unit-4/">Unit 4 →</a></nav></article></main><footer><div class="wrap"><span>Programmer's Picnic · Learn With Champak</span><a href="https://gnindia.dronacharya.info/APS/Downloads/Syllabus/AKTU-Syllabus-1-yr-Updated-2022-23-04112022.pdf#page=17" target="_blank" rel="noopener">BCS101 / BCS201 syllabus reference (2022–23)</a></div></footer><script src="../lesson.js" defer></script></body></html>
