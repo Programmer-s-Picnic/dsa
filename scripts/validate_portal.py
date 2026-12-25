@@ -37,6 +37,13 @@ for file in paths:
         assert exists(p),f'{file} missing target {p}'
     assert 'id="main-content"' in src,file
 series=json.loads((ROOT/'data/sorting-series.json').read_text())
+by_id={l['id']:l for l in ls}
+entries=series['playlistEntries']
+assert entries and len(entries)==len({item['videoId'] for item in entries})
+for item in entries:
+    assert by_id[item['lesson']]['videos'][item['language']]==item['videoId'],item
+    assert item['videoId'] in (ROOT/'lessons'/item['lesson']/'index.html').read_text(),item
+assert by_id['counting-sort']['videos']==by_id['radix-sort']['videos']
 assert series['overview'] in {l['id'] for l in ls}
 assert series['playlist'].startswith('https://youtube.com/playlist?list=')
 for item in series['episodes']:

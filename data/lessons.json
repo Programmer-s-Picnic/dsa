@@ -18,18 +18,21 @@
   {
     "id": "binary-search",
     "courses": [
-      "algorithms"
+      "algorithms",
+      "python"
     ],
     "title": "Binary search — the number guessing game",
     "description": "Discover why sorted data allows us to eliminate half the remaining search space.",
     "level": "Basic",
     "videos": {
+      "en": "6l_knzVkoIU",
+      "hi": "oy7b1ocx9P4",
       "original": "-rdOFcE3G-c"
     },
     "notes": "/visualizers/searching/",
     "summary": "Binary search requires sorted data. Compare the middle element and discard the impossible half. Time complexity is O(log n), with O(1) auxiliary space for an iterative implementation.",
     "assignment": "Implement binary search, then test a missing value, an empty list and a value at either end.",
-    "source": "Conversation: previously supplied Binary Search URL"
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25; retained earlier Binary Search video"
   },
   {
     "id": "bubble-sort",
@@ -47,7 +50,7 @@
     "notes": "/python/sorting/bubble-sort/",
     "summary": "Bubble sort compares neighbouring elements and swaps out-of-order pairs. Its worst-case time complexity is O(n²); an early-stop flag makes the best case O(n).",
     "assignment": "Implement bubble sort with an early-stop flag. Count comparisons and swaps for sorted and reverse-sorted inputs.",
-    "source": "Conversation: previously supplied English and Hinglish Bubble Sort URLs"
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
   },
   {
     "id": "agentic-route-planning",
@@ -75,11 +78,137 @@
     "description": "Discover the major comparison and distribution sorting methods before learning each algorithm in depth.",
     "level": "Basic",
     "videos": {
+      "hi": "cgMfBw21Hh0",
       "original": "_dAR5Y-IXQA"
     },
     "notes": "/sorting/",
     "summary": "Sorting rearranges data according to a key. Algorithms differ in running time, space usage, stability and adaptability. The choice depends on the input and the operations you need.",
     "assignment": "Sort the same list using two algorithms and compare their intermediate steps, comparisons and final output.",
-    "source": "Earlier conversation: Sorting Algorithms Explained video URL"
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25; retained earlier sorting overview video"
+  },
+  {
+    "id": "selection-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Selection Sort",
+    "description": "Discover selection sort visually and identify the smallest remaining element.",
+    "level": "Basic",
+    "videos": {
+      "en": "2VYXlGQ4W0c",
+      "hi": "60paWrcdq8M"
+    },
+    "notes": "/python/sorting/selection-sort/",
+    "summary": "Selection sort selects the smallest remaining element and places it at the next sorted position. The standard implementation uses O(n²) comparisons and O(1) auxiliary space, and is generally not stable.",
+    "assignment": "Implement selection sort. Count comparisons and swaps for sorted, reversed and duplicate-containing lists.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
+  },
+  {
+    "id": "insertion-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Insertion Sort",
+    "description": "Learn to insert values into a sorted prefix, just like arranging playing cards.",
+    "level": "Basic",
+    "videos": {
+      "en": "IaZSRquFu0w",
+      "hi": "wBblTyvGTKk"
+    },
+    "notes": "/python/sorting/insertion-sort/",
+    "summary": "Insertion sort shifts larger values right and inserts the current key into its place. It is stable when equal elements are not shifted, and runs in O(n) time on sorted input and O(n²) time in the worst case.",
+    "assignment": "Implement insertion sort. Compare its shift count with selection sort on a nearly sorted list.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
+  },
+  {
+    "id": "merge-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Merge Sort",
+    "description": "Combine individually sorted sequences and use recursion to sort a larger list.",
+    "level": "Intermediate",
+    "videos": {
+      "en": "lTtZcfa0CQw"
+    },
+    "notes": "/python/sorting/merge-sort/",
+    "summary": "Merge sort recursively divides the input, sorts each half and merges them. Its standard array implementation runs in O(n log n) time with O(n) auxiliary space. Taking equal keys from the left half first preserves stability.",
+    "assignment": "Merge two sorted product-price lists, then implement recursive merge sort and test empty and duplicate-containing inputs.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
+  },
+  {
+    "id": "quick-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Quick Sort",
+    "description": "Use a pivot to partition data and explore rank selection without fully sorting.",
+    "level": "Intermediate",
+    "videos": {
+      "en": "_3BYT050AVs",
+      "hi": "VOJOo3qO780"
+    },
+    "notes": "/python/sorting/quick-sort/",
+    "summary": "Quick sort partitions around a pivot and recursively sorts the resulting subarrays. Balanced partitions produce O(n log n) running time; repeatedly unbalanced partitions can produce O(n²). Partitioning also supports quickselect for rank queries.",
+    "assignment": "Implement partitioning and quicksort. Use partitioning to find the kth smallest element and compare results against a sorted list.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
+  },
+  {
+    "id": "counting-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Counting Sort — with Radix Sort",
+    "description": "Learn integer-key counting and cumulative frequencies in the shared Counting & Radix Sort lesson.",
+    "level": "Intermediate",
+    "videos": {
+      "en": "-_YFN8P5wLg",
+      "hi": "kYHJoW15qsA"
+    },
+    "notes": "/python/sorting/counting-sort/",
+    "summary": "Counting sort uses frequencies over a bounded integer key range. A stable implementation uses cumulative counts to place records; time is O(n + k) for n records and a key range of size k.",
+    "assignment": "Implement stable counting sort for records with integer keys. Test duplicate and negative keys using an offset.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
+  },
+  {
+    "id": "radix-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Radix Sort — with Counting Sort",
+    "description": "Follow successive stable digit-level passes in the shared Counting & Radix Sort lesson.",
+    "level": "Intermediate",
+    "videos": {
+      "en": "-_YFN8P5wLg",
+      "hi": "kYHJoW15qsA"
+    },
+    "notes": "/python/sorting/radix-sort/",
+    "summary": "Least-significant-digit radix sort applies a stable sort at each digit from least to most significant. Using counting sort for each digit gives O(d(n + b)) time for d digits and radix b.",
+    "assignment": "Implement base-10 LSD radix sort for nonnegative integers, then trace each pass for a mixed-length input.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
+  },
+  {
+    "id": "heap-sort",
+    "courses": [
+      "algorithms",
+      "python"
+    ],
+    "title": "Heap Sort",
+    "description": "Build a max heap and repeatedly move the largest element into its final position.",
+    "level": "Advanced",
+    "videos": {
+      "en": "7_EWtO95lWA",
+      "hi": "tbagekPtTJE"
+    },
+    "notes": "/python/sorting/heap-sort/",
+    "summary": "Heap sort builds a max heap and repeatedly exchanges its root with the last unsorted element, restoring the heap after each exchange. Standard in-place heap sort runs in O(n log n) worst-case time and is not stable.",
+    "assignment": "Implement sift-down and heap sort. Verify the heap property after building the heap and test the final result.",
+    "source": "Verified on the Learn with Champak YouTube playlist PLN6X3aujUt6k, 2026-12-25"
   }
 ]
