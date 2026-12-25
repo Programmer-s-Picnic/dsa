@@ -8,6 +8,7 @@ Python, Java, SQL, C, C++ and Data Structures & Algorithms. Existing Python, Jav
 ## Publishing
 - `data/courses.json`: curricula and retained class resources.
 - `data/lessons.json`: video-linked lessons (YouTube IDs supplied by the teacher).
+- `data/sorting-series.json`: sorting series playlist, visualizer routes and complexity reference.
 - `data/projects.json`: project milestones and shared resource links.
 - `data/site.json`: permanent Zoom, WhatsApp and YouTube links.
 - Run `python scripts/build_portal.py` to regenerate pages and the sitemap.

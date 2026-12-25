@@ -13,7 +13,7 @@ assert {c['id'] for c in cs}=={'python','java','sql','c','cpp','algorithms'}
 assert len({l['id'] for l in ls})==len(ls)
 for l in ls:
     assert l['videos'] and all(re.fullmatch(r'[\w-]{11}',v) for v in l['videos'].values()),l['id']
-paths=['index.html','404.html','offline.html','sitemap.html','videos/index.html','projects/index.html']+[f"{c['id']}/index.html" for c in cs]+[f"lessons/{l['id']}/index.html" for l in ls]+[f"projects/{p['id']}/index.html" for p in ps]
+paths=['index.html','404.html','offline.html','sitemap.html','videos/index.html','sorting/index.html','projects/index.html']+[f"{c['id']}/index.html" for c in cs]+[f"lessons/{l['id']}/index.html" for l in ls]+[f"projects/{p['id']}/index.html" for p in ps]
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.targets=[];self.ids=set()
     def handle_starttag(self,tag,attrs):
@@ -36,6 +36,12 @@ for file in paths:
         if u.path.endswith('/'): p+=(('/' if p and not p.endswith('/') else '')+'index.html')
         assert exists(p),f'{file} missing target {p}'
     assert 'id="main-content"' in src,file
+series=json.loads((ROOT/'data/sorting-series.json').read_text())
+assert series['overview'] in {l['id'] for l in ls}
+assert series['playlist'].startswith('https://youtube.com/playlist?list=')
+for item in series['episodes']:
+    assert exists(item['notes'].lstrip('/')+'index.html'),item['notes']
+assert series['playlist'].replace('&','&amp;') in (ROOT/'sorting/index.html').read_text()
 ElementTree.parse(ROOT/'sitemap.xml')
 assert not (ROOT/'games').exists(), 'games in active generated site'
 assert not (ROOT/'react').exists(), 'react in active generated site'
