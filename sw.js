@@ -1,4 +1,4 @@
-const CACHE_VERSION='lwc-dsa-video-first-v2';
+const CACHE_VERSION='lwc-dsa-video-first-v3';
 const CORE=CACHE_VERSION+'-core',RUNTIME=CACHE_VERSION+'-runtime';
 const CORE_FILES=['/','/index.html','/offline.html','/manifest.webmanifest','/assets/css/portal.css','/assets/js/portal.js','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/assets/icons/icon-maskable-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CORE).then(c=>c.addAll(CORE_FILES)).then(()=>self.skipWaiting())));
