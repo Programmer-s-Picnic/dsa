@@ -16,14 +16,14 @@ def link(title,h,cls='',new=False):
 def write(path,body):
     f=ROOT/path.lstrip('/');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(body,encoding='utf-8')
 def button(title,h,cls='',new=False):return link(title,h,'btn '+cls,new)
-def nav():
-    return f'''<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/icons/icon-192.png" alt="" width="40" height="40"><span>Learn With Champak<small>Programming &amp; DSA</small></span></a><nav class="nav" aria-label="Main navigation"><a href="/#courses">Courses</a><a href="/videos/">Videos</a><a href="/projects/">Projects</a></nav><div class="actions">{button('Join Zoom',SITE['zoom'],'',True)}{button('WhatsApp',SITE['whatsapp'],'wa',True)}</div></div></header>'''
+def nav(tutor=False):
+    return f'''<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/icons/icon-192.png" alt="" width="40" height="40"><span>Learn With Champak<small>Programming &amp; DSA</small></span></a><nav class="nav" aria-label="Main navigation"><a href="/#courses">Courses</a><a href="/videos/">Videos</a><a href="/projects/">Projects</a>{(link("Ask Champuter","/ask-champuter/") if tutor else "")}</nav><div class="actions">{button('Join Zoom',SITE['zoom'],'',True)}{button('WhatsApp',SITE['whatsapp'],'wa',True)}</div></div></header>'''
 def foot():
     return f'''<footer class="footer"><div class="wrap"><div><strong>Learn With Champak</strong> · Champak Roy</div><div class="actions">{link('YouTube channel',SITE['youtube'],new=True)}{link('Zoom classes',SITE['zoom'],new=True)}{link('WhatsApp',SITE['whatsapp'],new=True)}</div></div></footer>'''
 def page(title,path,description,body,lesson='',noindex=False):
     analytics = "" if noindex else '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GSTQRQMLEE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-GSTQRQMLEE")</script><script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8321261883090494"></script>'
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {LAYOUT}</title><meta name="description" content="{e(description)}"><meta name="robots" content="{'noindex, follow' if noindex else 'index, follow, max-image-preview:large'}"><link rel="canonical" href="{e(url(path))}"><link rel="icon" href="/assets/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f2f8fd"><meta property="og:site_name" content="{LAYOUT}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(url(path))}"><link rel="stylesheet" href="/assets/css/portal.css"><script src="/assets/js/portal.js" defer></script>{analytics}</head><body{(' data-lesson="'+e(lesson)+'"') if lesson else ''}><a class="skip" href="#main-content">Skip to content</a>{nav()}<main class="wrap" id="main-content">{body}</main>{foot()}</body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | {LAYOUT}</title><meta name="description" content="{e(description)}"><meta name="robots" content="{'noindex, follow' if noindex else 'index, follow, max-image-preview:large'}"><link rel="canonical" href="{e(url(path))}"><link rel="icon" href="/assets/icons/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#f2f8fd"><meta property="og:site_name" content="{LAYOUT}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{e(url(path))}"><link rel="stylesheet" href="/assets/css/portal.css"><script src="/assets/js/portal.js" defer></script>{analytics}</head><body{(' data-lesson="'+e(lesson)+'"') if lesson else ''}><a class="skip" href="#main-content">Skip to content</a>{nav(path in ("/","/python/"))}<main class="wrap" id="main-content">{body}</main>{foot()}</body></html>'''
 def crumbs(*parts):return '<div class="breadcrumbs">'+link('Home','/')+''.join(' / '+(link(t,h) if h else e(t)) for t,h in parts)+'</div>'
 def vid_label(k):return {'en':'English','hi':'Hinglish','original':'Watch video'}[k]
 def vcard(l):
@@ -38,14 +38,14 @@ def projectcard(p):
 def project_links(p):
     return '<div class="actions">'+button('Open student lesson',p['resource'],'',True)+button('Python programs',p['code'],'secondary',True)+button('Tests / question JSON',p['questions'],'secondary',True)+button('Assignments',p['assignments'],'secondary',True)+'</div>'
 def all_search():
-    out=[]
+    out=[('Ask Champuter — Python tutor','/ask-champuter/','Chat, Python code runner, debugging, dry runs and practice exercises')]
     for c in COURSES:out.append((c['name'],f"/{c['id']}/",c['description']))
     out.append((SORTING['title'],'/sorting/','Sorting playlist, algorithm visualizers and practice'))
     for l in LESSONS:out.append((l['title'],f"/lessons/{l['id']}/",l['description']+' · '+', '.join(l['courses'])))
     for p in PROJECTS:out.append((p['title'],f"/projects/{p['id']}/",p['description']))
     return '<div class="searchbar"><label for="lesson-search">Find a course or video</label><input type="search" id="lesson-search" placeholder="Search Python, sorting, Java…"></div><p class="muted" id="search-count" aria-live="polite"></p><div class="searchresults" id="search-results">'+''.join(f'<a class="search-result" data-search-entry href="{e(h)}"><strong>{e(t)}</strong><small>{e(d)}</small></a>' for t,h,d in out)+'</div>'
 p=PROJECTS[0]
-home=f'''<section class="hero"><div><h1>Learn programming.<br>Build real applications.</h1><p>Choose a course, watch the lesson, write code and practise. Learn with Champak Roy at your own pace or attend a live class.</p><div class="actions">{button('Explore courses','/#courses')}{button('Watch on YouTube',SITE['youtube'],'youtube',True)}</div></div><a class="hero-feature" href="/projects/{e(p['id'])}/"><img src="{e(p['image'])}" alt="Python shopping cart project with Champuter and Anita" width="1280" height="720"><div><span class="tag pending">Parts 1 and 2 resources ready</span><p><strong>{e(p['title'])}</strong><br>Collections → OOP → JSON → AI</p></div></a></section>
+home=f'''<section class="hero"><div><h1>Learn programming.<br>Build real applications.</h1><p>Choose a course, watch the lesson, write code and practise. Learn with Champak Roy at your own pace or attend a live class.</p><div class="actions">{button('Explore courses','/#courses')}{button('Ask Champuter · Python Tutor','/ask-champuter/','secondary')}{button('Watch on YouTube',SITE['youtube'],'youtube',True)}</div></div><a class="hero-feature" href="/projects/{e(p['id'])}/"><img src="{e(p['image'])}" alt="Python shopping cart project with Champuter and Anita" width="1280" height="720"><div><span class="tag pending">Parts 1 and 2 resources ready</span><p><strong>{e(p['title'])}</strong><br>Collections → OOP → JSON → AI</p></div></a></section>
 <section class="section" id="courses"><h2>Choose a course</h2><div class="grid">{''.join(ccard(c) for c in COURSES)}</div></section>
 <section class="section"><div class="section-head"><h2>Video lessons</h2><div class="actions">{link('The Art of Sorting →','/sorting/')}{link('All video lessons →','/videos/')}</div></div><div class="grid">{''.join(vcard(l) for l in LESSONS[:3])}</div></section>
 <section class="section"><h2>Find a lesson</h2>{all_search()}</section>'''
@@ -54,7 +54,7 @@ for c in COURSES:
     ls=[l for l in LESSONS if c['id'] in l['courses']]
     levels=''.join(f'<div class="card level"><h3>{e(a["name"])}</h3><ul>'+''.join(f'<li>{e(t)}</li>' for t in a['topics'])+'</ul></div>' for a in c['levels'])
     notes=''.join(link(a['name'],a['url'],new=a['url'].startswith('https://')) for a in c['resources'])
-    b=crumbs((c['name'],None))+f'<section class="subhero"><h1>{e(c["name"])}</h1><p class="muted">{e(c["description"])}</p></section><section class="section"><h2>Video lessons</h2>'
+    b=crumbs((c['name'],None))+f'<section class="subhero"><h1>{e(c["name"])}</h1><p class="muted">{e(c["description"])}</p>{(button("Ask Champuter — free Python tutor","/ask-champuter/") if c["id"]=="python" else "")}</section><section class="section"><h2>Video lessons</h2>'
     if ls:b+=f'<div class="grid">{ "".join(vcard(l) for l in ls) }</div>'
     else:b+='<div class="notice">The course is being organised. Individual YouTube videos will appear here when their links are supplied. Existing class materials are available below where present.</div>'
     b+='</section><section class="section"><h2>Learning path</h2><div class="grid">'+levels+'</div></section>'
@@ -105,7 +105,7 @@ write('footer.html',f'''<footer class="pp-site-footer" role="contentinfo"><div c
 notfound=f'''<section class="hero single"><h1>This page has moved</h1><p>The site was reorganised around Python, Java, SQL, C, C++ and DSA. Find the new course or consult the preserved earlier repository.</p><div class="actions">{button('Course homepage','/')}{button('Archived materials',SITE['archive'],'secondary',True)}</div><p class="muted">Older material has not been erased from Git history.</p></section>'''
 write('404.html',page('Page moved','/404.html','Find your lesson on the new DSA portal.',notfound,noindex=True))
 write('offline.html',page('Offline','/offline.html','Your internet connection is unavailable.','<section class="hero single"><h1>You are offline</h1><p>Reconnect to watch YouTube videos and fetch your lesson resources.</p>'+button('Retry homepage','/')+'</section>',noindex=True))
-sitemap=[('/','Home')]+[(f'/{c["id"]}/',c['name']) for c in COURSES]+[('/videos/','Video lessons'),('/sorting/','The Art of Sorting'),('/projects/','Projects')]+[(f'/lessons/{l["id"]}/',l['title']) for l in LESSONS]+[(f'/projects/{p["id"]}/',p['title']) for p in PROJECTS]
+sitemap=[('/','Home')]+[(f'/{c["id"]}/',c['name']) for c in COURSES]+[('/videos/','Video lessons'),('/sorting/','The Art of Sorting'),('/projects/','Projects')]+[(f'/lessons/{l["id"]}/',l['title']) for l in LESSONS]+[(f'/projects/{p["id"]}/',p['title']) for p in PROJECTS]+[('/ask-champuter/','Ask Champuter — Python tutor')]
 write('sitemap.html',page('Site map','/sitemap.html','Browse the active course and lesson pages.','<section class="subhero"><h1>Site map</h1></section><section class="section resource-list">'+''.join(link(t,h) for h,t in sitemap)+'</section>'))
 register_namespace('',"http://www.sitemaps.org/schemas/sitemap/0.9")
 root=Element("{http://www.sitemaps.org/schemas/sitemap/0.9}urlset")
@@ -120,3 +120,4 @@ write('assets/data/site-map.json',json.dumps(entries,ensure_ascii=False,indent=2
 manifest={'id':'/','name':'Learn With Champak — Programming & DSA','short_name':'Champak DSA','start_url':'/','scope':'/','display':'standalone','background_color':'#f2f8fd','theme_color':'#14669a','icons':[{'src':'/assets/icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'/assets/icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'/assets/icons/icon-maskable-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]}
 write('manifest.webmanifest',json.dumps(manifest,indent=2)+'\n')
 print('Generated',len(sitemap),'active course, video and project routes')
+
